@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 兼容IE浏览器 -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>滨湖概况</title>
+<style>
+/* 重置样式（增强版，兼容老旧浏览器） */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+}
+/* 滚动平滑兼容（降级方案） */
+html {
+    scroll-behavior: smooth;
+    /* IE/Edge 不支持scroll-behavior，通过JS兜底 */
+    -ms-overflow-style: scrollbar;
+    overflow-x: hidden;
+}
+/* 导航栏样式（全浏览器兼容） */
+.nav{
+    background:#0066cc;
+    color:#fff;
+    padding:25px;
+    text-align:center;
+    /* 动画兼容前缀 */
+    -webkit-animation: navSlide 0.8s ease-in-out;
+    -moz-animation: navSlide 0.8s ease-in-out;
+    -ms-animation: navSlide 0.8s ease-in-out;
+    animation: navSlide 0.8s ease-in-out;
+    /* 吸顶兼容 */
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    z-index: 999;
+    -webkit-box-shadow: 0 2px 10px rgba(0,102,204,0.15);
+    -moz-box-shadow: 0 2px 10px rgba(0,102,204,0.15);
+    box-shadow: 0 2px 10px rgba(0,102,204,0.15);
+}
+/* 动画前缀兼容 */
+@-webkit-keyframes navSlide {
+    from { -webkit-transform: translateY(-100%); opacity: 0; }
+    to { -webkit-transform: translateY(0); opacity: 1; }
+}
+@-moz-keyframes navSlide {
+    from { -moz-transform: translateY(-100%); opacity: 0; }
+    to { -moz-transform: translateY(0); opacity: 1; }
+}
+@-ms-keyframes navSlide {
+    from { -ms-transform: translateY(-100%); opacity: 0; }
+    to { -ms-transform: translateY(0); opacity: 1; }
+}
+@keyframes navSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.nav a{
+    color:#fff;
+    margin:0 16px;
+    text-decoration:none;
+    font-size:16px;
+    -webkit-transition:0.3s;
+    -moz-transition:0.3s;
+    -ms-transition:0.3s;
+    transition:0.3s;
+    display: inline-block;
+    position: relative;
+    /* IE兼容inline-block */
+    zoom: 1;
+    *display: inline;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    -webkit-transition: 0.3s;
+    -moz-transition: 0.3s;
+    -ms-transition: 0.3s;
+    transition: 0.3s;
+}
+
+.nav a:hover{
+    color:#ffcc00;
+    -webkit-transform: scale(1.1);
+    -moz-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    transform: scale(1.1);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* 背景兼容（降级：无渐变的纯色兜底） */
+body {
+    background: #f5f7fa; /* 兜底背景色 */
+    background: linear-gradient(rgba(0,0,0,0.06),rgba(0,0,0,0.06)), url("banner.jpg") center no-repeat;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    background-attachment: fixed;
+    /* IE固定背景兼容 */
+    filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='banner.jpg', sizingMethod='cover');
+    -ms-filter: "progid:DXImageTransform.Microsoft.AlphaImageLoader(src='banner.jpg', sizingMethod='cover')";
+    overflow-x: hidden;
+}
+
+.main{
+    padding:70px 25px;
+    text-align:center;
+    background: #f8fafc; /* 兜底 */
+    background: linear-gradient(to bottom, rgba(242,246,252,0.35), rgba(255,255,255,0.2));
+    min-height: calc(100vh - 80px);
+    /* IE不支持calc降级 */
+    min-height: -webkit-calc(100vh - 80px);
+    min-height: -moz-calc(100vh - 80px);
+    min-height: 90vh; /* 兜底值 */
+}
+.main h2{
+    font-size:34px;
+    color:#0052a3;
+    margin-bottom:25px;
+    font-weight:bold;
+    -webkit-animation: titleFade 1s ease-in-out forwards;
+    -moz-animation: titleFade 1s ease-in-out forwards;
+    -ms-animation: titleFade 1s ease-in-out forwards;
+    animation: titleFade 1s ease-in-out forwards;
+    opacity: 0;
+    -webkit-transform: translateY(20px);
+    -moz-transform: translateY(20px);
+    -ms-transform: translateY(20px);
+    transform: translateY(20px);
+    position: relative;
+    display: inline-block;
+    /* IE兼容inline-block */
+    zoom: 1;
+    *display: inline;
+}
+/* 标题下划线装饰（兼容） */
+.main h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    /* 渐变兼容（兜底纯色） */
+    background: #0066cc;
+    background: linear-gradient(90deg, #0066cc, #ffcc00);
+    -webkit-background: linear-gradient(90deg, #0066cc, #ffcc00);
+    -moz-background: linear-gradient(90deg, #0066cc, #ffcc00);
+    border-radius: 2px;
+}
+
+@-webkit-keyframes titleFade {
+    to { opacity: 1; -webkit-transform: translateY(0); }
+}
+@-moz-keyframes titleFade {
+    to { opacity: 1; -moz-transform: translateY(0); }
+}
+@-ms-keyframes titleFade {
+    to { opacity: 1; -ms-transform: translateY(0); }
+}
+@keyframes titleFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro{
+    max-width:900px;
+    margin:0 auto 50px;
+    background:rgba(255,255,255,0.75);
+    /* IE8- 透明兼容 */
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#CCFFFFFF,endColorstr=#CCFFFFFF);
+    padding:28px 32px;
+    border-radius:14px;
+    border-left:5px solid #0066cc;
+    text-align:left;
+    line-height:1.9;
+    font-size:17px;
+    -webkit-animation: introFade 1s ease-in-out 0.3s forwards;
+    -moz-animation: introFade 1s ease-in-out 0.3s forwards;
+    -ms-animation: introFade 1s ease-in-out 0.3s forwards;
+    animation: introFade 1s ease-in-out 0.3s forwards;
+    opacity: 0;
+    -webkit-transform: translateX(-30px);
+    -moz-transform: translateX(-30px);
+    -ms-transform: translateX(-30px);
+    transform: translateX(-30px);
+}
+
+@-webkit-keyframes introFade {
+    to { opacity: 1; -webkit-transform: translateX(0); }
+}
+@-moz-keyframes introFade {
+    to { opacity: 1; -moz-transform: translateX(0); }
+}
+@-ms-keyframes introFade {
+    to { opacity: 1; -ms-transform: translateX(0); }
+}
+@keyframes introFade {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.intro:hover {
+    -webkit-transform: scale(1.02);
+    -moz-transform: scale(1.02);
+    -ms-transform: scale(1.02);
+    transform: scale(1.02);
+    background: rgba(255,255,255,0.9);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#E6FFFFFF,endColorstr=#E6FFFFFF);
+    -webkit-box-shadow: 0 8px 20px rgba(0,102,204,0.15);
+    -moz-box-shadow: 0 8px 20px rgba(0,102,204,0.15);
+    box-shadow: 0 8px 20px rgba(0,102,204,0.15);
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+/* 首字下沉（兼容，IE不支持则降级） */
+.intro p:first-child::first-letter {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #0066cc;
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+    /* IE兼容 */
+    *float: none;
+    *font-size: 1em;
+}
+
+/* 数据统计模块（全浏览器兼容） */
+.stats-wrap {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.8);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#CCFFFFFF,endColorstr=#CCFFFFFF);
+    border-radius: 14px;
+    -webkit-box-shadow: 0 5px 15px rgba(0,102,204,0.1);
+    -moz-box-shadow: 0 5px 15px rgba(0,102,204,0.1);
+    box-shadow: 0 5px 15px rgba(0,102,204,0.1);
+    opacity: 0;
+    -webkit-transform: translateY(30px);
+    -moz-transform: translateY(30px);
+    -ms-transform: translateY(30px);
+    transform: translateY(30px);
+    -webkit-animation: statsFade 0.8s ease-in-out 1s forwards;
+    -moz-animation: statsFade 0.8s ease-in-out 1s forwards;
+    -ms-animation: statsFade 0.8s ease-in-out 1s forwards;
+    animation: statsFade 0.8s ease-in-out 1s forwards;
+}
+@-webkit-keyframes statsFade {
+    to { opacity: 1; -webkit-transform: translateY(0); }
+}
+@-moz-keyframes statsFade {
+    to { opacity: 1; -moz-transform: translateY(0); }
+}
+@-ms-keyframes statsFade {
+    to { opacity: 1; -ms-transform: translateY(0); }
+}
+@keyframes statsFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+.stats-title {
+    font-size: 24px;
+    color: #0052a3;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+.stats-grid {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* 兼容无gap的浏览器 */
+    margin: 0 -10px;
+}
+.stat-item {
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-flex: 1 1 200px;
+    flex: 1 1 200px;
+    padding: 20px;
+    margin: 0 10px; /* gap兼容 */
+    background: #f5f9ff; /* 兜底色 */
+    background: linear-gradient(135deg, #0066cc10, #004a9910);
+    -webkit-background: linear-gradient(135deg, #0066cc10, #004a9910);
+    -moz-background: linear-gradient(135deg, #0066cc10, #004a9910);
+    border-radius: 10px;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+.stat-item:hover {
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    transform: scale(1.05);
+    background: #e8f1ff; /* 兜底色 */
+    background: linear-gradient(135deg, #0066cc20, #004a9920);
+    -webkit-background: linear-gradient(135deg, #0066cc20, #004a9920);
+    -moz-background: linear-gradient(135deg, #0066cc20, #004a9920);
+}
+.stat-num {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0066cc; /* 渐变文字兜底色 */
+    margin-bottom: 8px;
+    /* 渐变文字兼容（不支持则显示兜底色） */
+    background: linear-gradient(90deg, #0066cc, #0099ff);
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    text-fill-color: transparent;
+}
+.stat-desc {
+    font-size: 16px;
+    color: #333;
+}
+
+/* 卡片布局（兼容） */
+.card-wrap{
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    -ms-justify-content: center;
+    justify-content: center;
+    gap:26px;
+    /* gap兼容 */
+    margin: 0 -13px;
+    max-width:1200px;
+    margin:0 auto;
+}
+.card{
+    width:340px;
+    margin: 0 13px 26px; /* gap兼容 */
+    background:#fff; /* 兜底色 */
+    background:linear-gradient(to right,rgba(255,255,255,0.85),rgba(247,251,255,0.8));
+    -webkit-background:linear-gradient(to right,rgba(255,255,255,0.85),rgba(247,251,255,0.8));
+    -moz-background:linear-gradient(to right,rgba(255,255,255,0.85),rgba(247,251,255,0.8));
+    border-radius:14px;
+    overflow:hidden;
+    -webkit-box-shadow:0 5px 15px rgba(0,102,204,0.12);
+    -moz-box-shadow:0 5px 15px rgba(0,102,204,0.12);
+    box-shadow:0 5px 15px rgba(0,102,204,0.12);
+    -webkit-transition:all 0.4s ease;
+    -moz-transition:all 0.4s ease;
+    -ms-transition:all 0.4s ease;
+    transition:all 0.4s ease;
+    opacity: 0;
+    -webkit-transform: translateY(30px) scale(0.95);
+    -moz-transform: translateY(30px) scale(0.95);
+    -ms-transform: translateY(30px) scale(0.95);
+    transform: translateY(30px) scale(0.95);
+    -webkit-animation: cardFade 0.8s ease-in-out forwards;
+    -moz-animation: cardFade 0.8s ease-in-out forwards;
+    -ms-animation: cardFade 0.8s ease-in-out forwards;
+    animation: cardFade 0.8s ease-in-out forwards;
+}
+
+.card:nth-child(1) { 
+    -webkit-animation-delay: 0.5s;
+    -moz-animation-delay: 0.5s;
+    -ms-animation-delay: 0.5s;
+    animation-delay: 0.5s; 
+}
+.card:nth-child(2) { 
+    -webkit-animation-delay: 0.7s;
+    -moz-animation-delay: 0.7s;
+    -ms-animation-delay: 0.7s;
+    animation-delay: 0.7s; 
+}
+.card:nth-child(3) { 
+    -webkit-animation-delay: 0.9s;
+    -moz-animation-delay: 0.9s;
+    -ms-animation-delay: 0.9s;
+    animation-delay: 0.9s; 
+}
+
+@-webkit-keyframes cardFade {
+    to { opacity: 1; -webkit-transform: translateY(0) scale(1); }
+}
+@-moz-keyframes cardFade {
+    to { opacity: 1; -moz-transform: translateY(0) scale(1); }
+}
+@-ms-keyframes cardFade {
+    to { opacity: 1; -ms-transform: translateY(0) scale(1); }
+}
+@keyframes cardFade {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card:hover{
+    -webkit-transform:translateY(-6px) scale(1.03);
+    -moz-transform:translateY(-6px) scale(1.03);
+    -ms-transform:translateY(-6px) scale(1.03);
+    transform:translateY(-6px) scale(1.03);
+    -webkit-box-shadow:0 10px 25px rgba(0,102,204,0.2);
+    -moz-box-shadow:0 10px 25px rgba(0,102,204,0.2);
+    box-shadow:0 10px 25px rgba(0,102,204,0.2);
+}
+.card img{
+    width:100%;
+    height:200px;
+    /* IE图片适配 */
+    -ms-interpolation-mode: bicubic;
+    object-fit:cover;
+    /* object-fit兼容降级 */
+    *height: auto;
+    *max-height: 200px;
+    -webkit-transition: -webkit-transform 0.8s ease;
+    -moz-transition: -moz-transform 0.8s ease;
+    -ms-transition: -ms-transform 0.8s ease;
+    transition: transform 0.8s ease;
+}
+
+.card:hover img {
+    -webkit-transform: scale(1.1) rotate(1deg);
+    -moz-transform: scale(1.1) rotate(1deg);
+    -ms-transform: scale(1.1) rotate(1deg);
+    transform: scale(1.1) rotate(1deg);
+}
+
+.card-text{
+    padding:22px;
+    text-align:left;
+}
+.card-text h4{
+    color:#0066cc;
+    font-size:20px;
+    margin-bottom:10px;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    gap: 8px;
+    /* gap兼容 */
+    *line-height: 20px;
+}
+/* 标题小图标（兼容） */
+.card-text h4::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: #0066cc;
+    border-radius: 2px;
+    /* IE兼容 */
+    *display: inline-block;
+    *margin-right: 8px;
+}
+
+.card:hover .card-text h4 {
+    color: #004a99;
+    -webkit-transform: translateX(5px);
+    -moz-transform: translateX(5px);
+    -ms-transform: translateX(5px);
+    transform: translateX(5px);
+}
+
+.card-text p{
+    font-size:16px;
+    line-height:1.7;
+    color:#222;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.card:hover .card-text p {
+    color: #000;
+}
+
+/* 按钮动画增强（兼容） */
+.back-home {
+    margin-top: 50px;
+    -webkit-animation: btnFade 1s ease-in-out 1s forwards;
+    -moz-animation: btnFade 1s ease-in-out 1s forwards;
+    -ms-animation: btnFade 1s ease-in-out 1s forwards;
+    animation: btnFade 1s ease-in-out 1s forwards;
+    opacity: 0;
+}
+
+.back-top {
+    margin-top: 20px;
+    -webkit-animation: btnFade 1s ease-in-out 1.2s forwards;
+    -moz-animation: btnFade 1s ease-in-out 1.2s forwards;
+    -ms-animation: btnFade 1s ease-in-out 1.2s forwards;
+    animation: btnFade 1s ease-in-out 1.2s forwards;
+    opacity: 0;
+}
+
+@-webkit-keyframes btnFade {
+    to { opacity: 1; }
+}
+@-moz-keyframes btnFade {
+    to { opacity: 1; }
+}
+@-ms-keyframes btnFade {
+    to { opacity: 1; }
+}
+@keyframes btnFade {
+    to { opacity: 1; }
+}
+
+.back-home a, .back-top a {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    /* IE兼容inline-block */
+    zoom: 1;
+    *display: inline;
+}
+
+.back-home a::before, .back-top a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff; /* 兜底 */
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    -webkit-background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    -moz-background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    -webkit-transition: 0.6s;
+    -moz-transition: 0.6s;
+    -ms-transition: 0.6s;
+    transition: 0.6s;
+}
+
+.back-home a:hover::before, .back-top a:hover::before {
+    left: 100%;
+}
+
+.back-home a:hover {
+    background: #004a99;
+    -webkit-transform: scale(1.05) rotate(1deg);
+    -moz-transform: scale(1.05) rotate(1deg);
+    -ms-transform: scale(1.05) rotate(1deg);
+    transform: scale(1.05) rotate(1deg);
+    -webkit-box-shadow: 0 5px 15px rgba(0,74,153,0.3);
+    -moz-box-shadow: 0 5px 15px rgba(0,74,153,0.3);
+    box-shadow: 0 5px 15px rgba(0,74,153,0.3);
+}
+
+.back-top a {
+    background: #004a99;
+}
+
+.back-top a:hover {
+    background: #003366;
+    -webkit-transform: scale(1.05) rotate(-1deg);
+    -moz-transform: scale(1.05) rotate(-1deg);
+    -ms-transform: scale(1.05) rotate(-1deg);
+    transform: scale(1.05) rotate(-1deg);
+    -webkit-box-shadow: 0 5px 15px rgba(0,51,102,0.3);
+    -moz-box-shadow: 0 5px 15px rgba(0,51,102,0.3);
+    box-shadow: 0 5px 15px rgba(0,51,102,0.3);
+}
+
+/* 底部信息栏（兼容） */
+.footer-info {
+    max-width: 1200px;
+    margin: 50px auto 20px;
+    padding: 20px;
+    background: rgba(0,66,138,0.8);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#CC00428A,endColorstr=#CC00428A);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 响应式适配（增强） */
+@media (max-width: 768px) {
+    .card {
+        width: 90%;
+        margin: 0 5% 26px;
+    }
+    .intro {
+        padding: 15px 20px;
+    }
+    .main h2 {
+        font-size: 28px;
+    }
+    .stat-num {
+        font-size: 28px;
+    }
+    /* 移动端触摸优化 */
+    .nav a, .back-home a, .back-top a {
+        -webkit-tap-highlight-color: transparent;
+        tap-highlight-color: transparent;
+    }
+}
+
+/* IE8及以下降级样式 */
+@media \0screen {
+    .intro, .stats-wrap, .footer-info {
+        background: #fff;
+        filter: none;
+    }
+    .stat-num {
+        color: #0066cc;
+        -webkit-text-fill-color: #0066cc;
+    }
+    .card {
+        background: #fff;
+    }
+    /* 移除IE8不支持的动画 */
+    .nav, .main h2, .intro, .stats-wrap, .card, .back-home, .back-top {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+<!-- IE低版本兼容JS -->
+<!--[if lt IE 9]>
+<script src="https://cdn.bootcdn.net/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+</head>
+<body id="top">
+
+<!-- 语义化导航 -->
+<nav class="nav">
+<a href="index.html">首页</a>
+<a href="gaikuang.html">滨湖概况</a>
+<a href="shengtai.html">生态文旅</a>
+<a href="jianshe.html">城市建设</a>
+<a href="wenhua.html">人文科教</a>
+<a href="lianxi.html">联系我们</a>
+</nav>
+
+<!-- 主内容区 -->
+<main class="main">
+    <h2>滨湖概况 · 魅力新城</h2>
+    
+    <section class="intro">
+        <p>合肥滨湖新区坐落于美丽的巢湖之滨，是合肥现代化新中心、安徽省政务中心所在地，也是合肥“1331”城市空间发展战略的核心板块。</p>
+        <p>新区集行政办公、金融商务、生态文旅、高端居住、科教文创于一体，交通便捷、环境优美、功能完善，是合肥最具活力与发展潜力的现代化城区。</p>
+        <p>自2006年启动建设以来，滨湖新区始终坚持“生态优先、产城融合”的发展理念，已建成各类高品质住宅、商业综合体、文化场馆、生态公园等配套设施，常住人口超50万，成为合肥城市发展的新名片。</p>
+    </section>
+
+    <!-- 数据统计模块 -->
+    <section class="stats-wrap">
+        <div class="stats-title">核心发展数据</div>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-num">50+</div>
+                <div class="stat-desc">常住人口（万）</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">196</div>
+                <div class="stat-desc">规划总面积（km²）</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">40+</div>
+                <div class="stat-desc">生态公园（个）</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">6</div>
+                <div class="stat-desc">已通地铁线路（条）</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 卡片模块 -->
+    <div class="card-wrap">
+        <article class="card">
+            <img src="images/gaikuang1.jpg" alt="滨湖新区区位优势">
+            <div class="card-text">
+                <h4>📍 区位优势</h4>
+                <p>紧邻巢湖，拥湖发展，交通路网密集，地铁1/5/7号线、方兴大道高架、京台高速全覆盖，15分钟通达合肥南站，30分钟抵达合肥新桥国际机场。</p>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="images/gaikuang2.jpg" alt="滨湖新区省府核心">
+            <div class="card-text">
+                <h4>🏛️ 省府核心</h4>
+                <p>安徽省政务中心坐落于此，集聚省人大、省政府、省政协等省级行政单位，周边配套省政务服务中心、省博物馆、省科技馆等公共服务设施。</p>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="images/gaikuang3.jpg" alt="滨湖新区生态宜居">
+            <div class="card-text">
+                <h4>🌿 生态宜居</h4>
+                <p>坐拥16.8公里巢湖黄金岸线、塘西河湿地公园、金斗公园等生态资源，人均绿地面积超15㎡，全年空气质量优良率超85%，是合肥最佳宜居城区之一。</p>
+            </div>
+        </article>
+    </div>
+
+    <!-- 底部信息栏 -->
+    <aside class="footer-info">
+        <p>📌 滨湖新区发展定位：长三角世界级城市群副中心核心区、安徽省政务服务中心、合肥城市新中心</p>
+        <p>💡 发展愿景：打造宜居宜业宜游的现代化滨湖城市样板区</p>
+    </aside>
+
+    <div class="back-home">
+        <a href="index.html">⬅ 返回首页</a>
+    </div>
+    <div class="back-top">
+        <a href="#top">🔝 返回顶部</a>
+    </div>
+</main>
+
+<!-- 滚动平滑JS兜底（兼容IE/老旧浏览器） -->
+<script>
+// 检测是否支持scroll-behavior，不支持则手动实现
+if (!('scrollBehavior' in document.documentElement.style)) {
+    (function() {
+        var smoothScroll = function(target, duration) {
+            target = document.querySelector(target);
+            var targetPosition = target.getBoundingClientRect().top;
+            var startPosition = window.pageYOffset;
+            var distance = targetPosition;
+            var startTime = null;
+
+            var animation = function(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                var timeElapsed = currentTime - startTime;
+                var run = ease(timeElapsed, startPosition, distance, duration);
+                window.scrollTo(0, run);
+                if (timeElapsed < duration) requestAnimationFrame(animation);
+            };
+
+            var ease = function(t, b, c, d) {
+                t /= d / 2;
+                if (t < 1) return c / 2 * t * t + b;
+                t--;
+                return -c / 2 * (t * (t - 2) - 1) + b;
+            };
+
+            requestAnimationFrame(animation);
+        };
+
+        // 绑定返回顶部按钮
+        var backTop = document.querySelector('.back-top a');
+        if (backTop) {
+            backTop.addEventListener('click', function(e) {
+                e.preventDefault();
+                smoothScroll('#top', 800);
+            });
+        }
+    })();
+}
+</script>
+
+</body>
+</html>

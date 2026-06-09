@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>城市建设</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+.nav {
+    background: #0066cc;
+    color: #fff;
+    padding: 25px;
+    text-align: center;
+    animation: navRise 0.8s ease-in-out;
+}
+
+@keyframes navRise {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.nav a {
+    color: #fff;
+    margin: 0 16px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.nav a:hover {
+    color: #ffcc00;
+    transform: scale(1.1) translateY(-3px);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+body {
+    background: linear-gradient(rgba(255,255,255,0.05), rgba(0,0,0,0.05)), url("banner.jpg") center no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.main {
+    padding: 70px 20px;
+    text-align: center;
+    min-height: calc(100vh - 158px);
+    background: linear-gradient(to bottom, rgba(242,246,252,0.3), rgba(255,255,255,0.15));
+}
+
+.main h2 {
+    font-size: 32px;
+    color: #0052a3;
+    margin-bottom: 15px;
+    font-weight: bold;
+    animation: h2Fade 1s ease-in-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes h2Fade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro {
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    font-size: 17px;
+    line-height: 2;
+    color: #222;
+    background: rgba(255,255,255,0.7);
+    padding: 15px 20px;
+    border-radius: 10px;
+    animation: introAppear 1s ease-in-out 0.4s forwards;
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+@keyframes introAppear {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.intro:hover {
+    transform: scale(1.02);
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 8px 20px rgba(0,102,204,0.15);
+    transition: all 0.3s ease;
+}
+
+.build-box {
+    width: 80%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(to right, rgba(255,255,255,0.85), rgba(247,251,255,0.8));
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,102,204,0.12);
+    border-left: 5px solid #0066cc;
+    transition: all 0.4s ease;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    animation: boxFade 0.8s ease-in-out forwards;
+}
+
+.build-box:nth-child(1) { animation-delay: 0.6s; }
+.build-box:nth-child(2) { animation-delay: 0.8s; }
+.build-box:nth-child(3) { animation-delay: 1s; }
+.build-box:nth-child(4) { animation-delay: 1.2s; }
+.build-box:nth-child(5) { animation-delay: 1.4s; }
+
+@keyframes boxFade {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.build-box:hover{
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,102,204,0.18);
+    background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(232,244,255,0.85));
+    border-left-color: #ffcc00;
+}
+.build-box h4 {
+    color: #0066cc;
+    font-size: 20px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.build-box:hover h4 {
+    color: #004a99;
+    transform: translateX(5px);
+}
+
+.build-box p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222;
+    transition: all 0.3s ease;
+}
+
+.build-box:hover p {
+    color: #000;
+}
+
+.build-img {
+    width: 100%;
+    height: 230px;
+    border-radius: 10px;
+    margin: 12px 0;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.5s ease;
+}
+
+.build-box:hover .build-img {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* 按钮动画增强 */
+.back-home {
+    margin-top: 50px;
+    opacity: 0;
+    animation: btnShow 1s ease-in-out 1.6s forwards;
+}
+
+/* 新增返回顶部按钮样式 */
+.back-top {
+    margin-top: 15px;
+    opacity: 0;
+    animation: btnShow 1s ease-in-out 1.7s forwards;
+}
+
+@keyframes btnShow {
+    to { opacity: 1; }
+}
+
+.back-home a, .back-top a {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.back-home a::before, .back-top a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.back-home a:hover::before, .back-top a:hover::before {
+    transform: translateX(100%);
+}
+
+.back-home a:hover, .back-top a:hover {
+    background: #004a99;
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,74,153,0.3);
+}
+
+.footer{
+    background:#004a99;
+    color:#fff;
+    text-align:center;
+    padding:30px;
+    font-size:14px;
+    animation: footerFade 1s ease-in-out 1.8s forwards;
+    opacity: 0;
+}
+
+@keyframes footerFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer:hover {
+    background: #003366;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .build-box {
+        width: 90%;
+        padding: 15px;
+    }
+    .build-img {
+        height: 180px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="nav">
+<a href="index.html">首页</a>
+<a href="gaikuang.html">滨湖概况</a>
+<a href="shengtai.html">生态文旅</a>
+<a href="jianshe.html">城市建设</a>
+<a href="wenhua.html">人文科教</a>
+<a href="lianxi.html">联系我们</a>
+</div>
+
+<div class="main">
+    <h2>滨湖城市建设</h2>
+    <p class="intro">合肥滨湖新区作为合肥现代化滨湖大城市建设的核心区域，始终以高标准规划、高质量建设为理念，聚焦政务、金融、交通、文体、商务五大核心板块，全力打造宜居、宜业、宜游的现代化新城，是合肥城市发展的核心名片与未来城市新中心。</p>
+
+  <div class="build-box">
+        <h4>🏢 政务核心驻地</h4>
+    <p>滨湖新区是安徽省政务核心承载地，安徽省政府坐落于此，汇聚众多省级政务机构，区域政务配套完善、区位优势突出，是全省政务服务、政策落地的核心枢纽，引领城市高质量发展。</p>
+        <img src="images/zf.jpg" alt="滨湖省政务中心实景" class="build-img">
+    </div>
+
+    <div class="build-box">
+        <h4>🏦 金融产业高地</h4>
+      <p>新区打造国家级国际金融后台服务基地，集聚各类银行、保险、证券等金融机构后台总部，形成完善的金融服务产业链，助力合肥建设区域性金融中心，为城市经济发展注入强劲动力。</p>
+        <img src="images/jinrong.jpg" alt="滨湖金融后台基地实景" class="build-img">
+    </div>
+
+    <div class="build-box">
+        <h4>🚇 立体交通网络</h4>
+        <p>区域交通四通八达，合肥地铁1号线、5号线贯穿全境，串联主城与滨湖核心区域，公交路网密集，搭配环湖大道、城市快速路，构建起高效便捷的现代化立体交通体系，极大便利市民出行与区域通勤。</p>
+        <img src="images/subway.jpg" alt="合肥地铁立体交通" class="build-img">
+    </div>
+
+    <div class="build-box">
+        <h4>🏟️ 文体地标集群</h4>
+        <p>拥有合肥国际会展中心、滨湖奥林匹克体育中心等城市地标建筑，承接各类国际展会、体育赛事、文艺活动，是合肥对外展示城市形象、开展文体交流的重要窗口。</p>
+        <img src="images/tiyu.jpg" alt="滨湖奥体会展中心" class="build-img">
+    </div>
+
+    <div class="build-box">
+        <h4>🏙️ 现代化都市风貌</h4>
+        <p>片区高楼林立，高端商务写字楼、商业综合体、品质住宅集群分布，城市规划规整大气，绿化配套完善，兼具现代都市质感与生态宜居氛围，尽显滨湖现代化新城的蓬勃生机。</p>
+        <img src="images/city.jpg" alt="滨湖城市航拍全景" class="build-img">
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">⬅ 返回首页</a>
+    </div>
+    <!-- 新增返回顶部按钮 -->
+    <div class="back-top">
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">🔝 返回顶部</a>
+    </div>
+</div>
+
+<div class="footer">
+合肥滨湖新区展示网站 &copy; 2025
+</div>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 兼容IE浏览器 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="images/map.jpg" as="image">
+    <title>合肥市滨湖新区 - 地图预览</title>
+    <style>
+        /* 重置样式（增强版）- 兼容各浏览器默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 统一字体渲染 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-smoothing: antialiased;
+        }
+
+        /* 基础字体兼容 */
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf5 100%);
+            min-height: 100vh;
+            /* 兼容IE11的min-height */
+            height: auto !important;
+            height: 100vh;
+            /* 字体回退机制 */
+            font-family: "Microsoft YaHei", "微软雅黑", "Heiti SC", "SimHei", sans-serif;
+            /* 防止文本选中干扰交互 */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* 顶部导航 - 增强兼容性 */
+        .header {
+            background: linear-gradient(90deg, #0066cc, #004a99);
+            /* IE11渐变兼容 */
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0066cc', endColorstr='#004a99', GradientType=1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,102,204,0.2);
+            position: sticky;
+            /* 兼容sticky（IE11不支持，降级为fixed） */
+            position: fixed\9;
+            top: 0;
+            z-index: 99;
+            width: 100%;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: normal;
+            /* 兼容IE字体粗细 */
+            font-weight: 400\9;
+        }
+
+        .header p {
+            margin-top: 6px;
+            font-size: 15px;
+            opacity: 0.9;
+            /* IE11透明度兼容 */
+            filter: alpha(opacity=90)\9;
+        }
+
+        /* 地图容器 */
+        .map-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+            /* 兼容IE11的margin auto */
+            zoom: 1\9;
+            /* 补偿fixed header的间距（IE11降级后） */
+            padding-top: 80px\9;
+            margin-top: 0\9;
+        }
+
+        .map-title {
+            font-size: 22px;
+            color: #0052a3;
+            margin-bottom: 25px;
+            font-weight: bold;
+            /* 兼容IE字体粗细 */
+            font-weight: 700\9;
+        }
+
+        /* 地图图片样式 - 增强兼容 */
+        .map-box {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border: 6px solid #fff;
+            /* 过渡动画兼容 */
+            -webkit-transition: all 0.4s ease;
+            -moz-transition: all 0.4s ease;
+            -ms-transition: all 0.4s ease;
+            -o-transition: all 0.4s ease;
+            transition: all 0.4s ease;
+            cursor: zoom-in;
+            /* IE11圆角兼容 */
+            -ms-border-radius: 16px\9;
+            /* IE11阴影兼容 */
+            filter: progid:DXImageTransform.Microsoft.Shadow(color='#999999', Direction=135, Strength=8)\9;
+        }
+
+        .map-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* 防止图片间隙 */
+            border: 0;
+            /* IE图片边框 */
+        }
+
+        /* 悬停放大效果 - 多浏览器前缀 */
+        .map-box:hover {
+            -webkit-transform: scale(1.02);
+            -moz-transform: scale(1.02);
+            -ms-transform: scale(1.02);
+            -o-transform: scale(1.02);
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,102,204,0.25);
+            /* IE11 hover阴影增强 */
+            filter: progid:DXImageTransform.Microsoft.Shadow(color='#6699cc', Direction=135, Strength=12)\9;
+        }
+
+        /* 地图说明 */
+        .map-info {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px 25px;
+            background: rgba(255,255,255,0.85);
+            /* IE11 rgba兼容 */
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#D9FFFFFF', endColorstr='#D9FFFFFF')\9;
+            border-radius: 12px;
+            -ms-border-radius: 12px\9;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            /* IE11 box-sizing兼容 */
+            box-sizing: border-box\9;
+        }
+
+        .map-info strong {
+            color: #0066cc;
+            /* 兼容IE字体加粗 */
+            font-weight: 700\9;
+        }
+
+        /* 按钮容器 - 增强flex兼容 */
+        .btn-group {
+            text-align: center;
+            margin: 40px 0;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            gap: 20px;
+            /* IE11 gap兼容 */
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            /* 补偿间距 */
+            padding: 0 10px;
+        }
+
+        /* 通用按钮样式 - 全浏览器兼容 */
+        .common-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #0066cc;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            -ms-border-radius: 8px\9;
+            font-size: 16px;
+            /* 过渡兼容 */
+            -webkit-transition: all 0.3s ease;
+            -moz-transition: all 0.3s ease;
+            -ms-transition: all 0.3s ease;
+            -o-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,102,204,0.2);
+            /* IE11 按钮样式修复 */
+            zoom: 1\9;
+            *display: inline\9;
+            /* 移除点击高亮 */
+            -webkit-tap-highlight-color: transparent;
+            tap-highlight-color: transparent;
+            /* 禁止按钮文本换行 */
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+        }
+
+        .common-btn:hover {
+            background: #004a99;
+            -webkit-transform: translateY(-3px);
+            -moz-transform: translateY(-3px);
+            -ms-transform: translateY(-3px);
+            -o-transform: translateY(-3px);
+            transform: translateY(-3px);
+            /* IE11 hover背景 */
+            background: #004a99\9;
+        }
+
+        /* 访问过的链接样式 */
+        .common-btn:visited {
+            color: #fff;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 14px;
+            background: #fff;
+            margin-top: 50px;
+            /* 兼容IE11的底部定位 */
+            width: 100%;
+            clear: both;
+        }
+
+        /* 响应式 - 增强移动设备兼容 */
+        @media screen and (max-width:768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .map-title {
+                font-size: 19px;
+            }
+            .map-box {
+                border-width: 3px;
+            }
+            .common-btn {
+                padding: 10px 25px;
+                font-size: 15px;
+                /* 移动端按钮适配 */
+                -webkit-box-flex: 0;
+                -ms-flex: 0 0 auto;
+                flex: 0 0 auto;
+            }
+            /* 移动端补偿header间距 */
+            .map-container {
+                padding-top: 70px\9;
+            }
+            /* 移动端按钮组换行 */
+            .btn-group {
+                -webkit-box-orient: vertical;
+                -webkit-box-direction: normal;
+                -ms-flex-direction: column;
+                flex-direction: column;
+                gap: 15px;
+                padding: 0 20px;
+            }
+        }
+
+        /* IE11 特定修复 */
+        @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+            .map-container {
+                padding-top: 80px;
+            }
+            .map-box {
+                transform: none !important;
+            }
+            .map-box:hover {
+                transform: scale(1.01) !important;
+            }
+            .common-btn:hover {
+                transform: translateY(-1px) !important;
+            }
+        }
+
+        /* Safari 特定修复 */
+        @media not all and (min-resolution:.001dpcm) {
+            @supports (-webkit-appearance:none) and (stroke-color:transparent) {
+                .map-box {
+                    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                }
+                .common-btn {
+                    -webkit-appearance: none;
+                    appearance: none;
+                }
+            }
+        }
+    </style>
+    <!--[if lt IE 9]>
+        <!-- IE8及以下HTML5兼容 -->
+        <script src="https://cdn.bootcdn.net/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <!-- IE8及以下CSS3媒体查询兼容 -->
+        <script src="https://cdn.bootcdn.net/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+    <!-- 顶部 -->
+    <div class="header">
+        <h1>合肥市滨湖新区 · 地图预览</h1>
+        <p>区域地图 | 功能区划 | 地理概览</p>
+    </div>
+
+    <!-- 地图主体 -->
+    <div class="map-container">
+        <div class="map-title">合肥市滨湖区 官方地图预览</div>
+        
+        <!-- 地图图片 - 增强容错 -->
+        <div class="map-box">
+            <img src="images/map.jpg" alt="合肥市滨湖新区地图" onerror="this.src='https://via.placeholder.com/1100x600?text=滨湖新区地图'" loading="lazy">
+        </div>
+
+        <!-- 地图说明 - 语义化优化 -->
+        <div class="map-info">
+            <p><strong>区域范围：</strong> 合肥滨湖新区位于合肥市南部，紧邻巢湖，是合肥城市新中心、省级政务核心区。</p>
+            <p><strong>主要板块：</strong> 省府板块、金融板块、环湖板块、启动区板块、卓越城板块。</p>
+            <p><strong>交通配套：</strong> 地铁1/5/7/8号线、方兴大道、徽州大道、包河大道、环湖大道。</p>
+            <p><strong>生态资源：</strong> 巢湖沿岸、滨湖湿地森林公园、塘西河公园、金斗公园。</p>
+        </div>
+    </div>
+
+    <!-- 按钮组 - 增强可访问性 -->
+    <div class="btn-group">
+        <a href="index.html" class="common-btn" role="button" aria-label="返回滨湖主页">← 返回滨湖主页</a>
+        <a href="https://map.baidu.com/search/%E5%90%88%E8%82%A5%E6%BB%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD/@13067185.647161506,3705143.13695245,16.19z?querytype=s&da_src=shareurl&wd=%E5%90%88%E8%82%A5%E6%BB%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD&c=127&src=0&wd2=%E5%90%88%E8%82%A5%E5%B8%82%E5%8C%85%E6%B2%B3%E5%8C%BA&pn=0&sug=1&l=19&b=(13058655.905,3707047.65;13059615.905,3707532.15)&from=webmap&biz_forward=%7B%22scaler%22:1,%22styles%22:%22pl%22%7D&sug_forward=5d3b0cb330fea04b51e5c525&device_ratio=1" 
+           class="common-btn" 
+           target="_blank"
+           rel="noopener noreferrer"
+           role="button"
+           aria-label="查看滨湖国家森林公园地图">📍 滨湖国家森林公园</a>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <p>合肥市滨湖新区地图预览 © 2025</p>
+    </div>
+
+    <!-- 基础JS兼容修复 -->
+    <script>
+        // 修复IE11的Element.prototype.matches兼容
+        if (!Element.prototype.matches) {
+            Element.prototype.matches = 
+                Element.prototype.msMatchesSelector || 
+                Element.prototype.webkitMatchesSelector;
+        }
+
+        // 图片懒加载兼容（针对不支持loading="lazy"的浏览器）
+        document.addEventListener('DOMContentLoaded', function() {
+            var lazyImages = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+            
+            if ('IntersectionObserver' in window) {
+                var lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            var lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src || lazyImage.src;
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            } else {
+                // 降级方案
+                var lazyLoadThrottleTimeout;
+                function lazyLoad () {
+                    if(lazyLoadThrottleTimeout) {
+                        clearTimeout(lazyLoadThrottleTimeout);
+                    }
+                    
+                    lazyLoadThrottleTimeout = setTimeout(function() {
+                        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+                        lazyImages.forEach(function(img) {
+                            if(img.offsetTop < (window.innerHeight + scrollTop)) {
+                                img.src = img.dataset.src || img.src;
+                            }
+                        });
+                        if(lazyImages.length === 0) {
+                            document.removeEventListener('scroll', lazyLoad);
+                            window.removeEventListener('resize', lazyLoad);
+                            window.removeEventListener('orientationchange', lazyLoad);
+                        }
+                    }, 20);
+                }
+
+                document.addEventListener('scroll', lazyLoad);
+                window.addEventListener('resize', lazyLoad);
+                window.addEventListener('orientationchange', lazyLoad);
+                lazyLoad();
+            }
+        });
+    </script>
+</body>
+</html>

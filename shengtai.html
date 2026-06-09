@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 兼容IE浏览器 -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>人文科教 · 智汇滨湖</title>
+<!-- 引入Normalize.css重置样式（CDN），解决跨浏览器样式不一致 -->
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/normalize/8.0.1/normalize.min.css">
+<style>
+/* 基础重置 - 增强版 */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    /* 兼容不同浏览器的字体渲染 */
+    font-family:"Microsoft YaHei", "PingFang SC", "SimHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 清除浮动兼容 */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* 导航栏增强 - 兼容老旧浏览器 */
+.nav{
+    background: #0066cc; /* 回退背景色 */
+    background: linear-gradient(135deg, #0066cc 0%, #004a99 100%);
+    color:#fff;
+    padding:25px;
+    text-align:center;
+    /* 兼容IE的动画 */
+    -webkit-animation: navFloat 0.8s ease-in-out;
+    animation: navFloat 0.8s ease-in-out;
+    position: sticky;
+    /* 兼容IE的sticky */
+    position: -webkit-sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,102,204,0.15);
+}
+
+/* 动画前缀兼容 */
+@-webkit-keyframes navFloat {
+    from { opacity: 0; -webkit-transform: rotateX(90deg); transform: rotateX(90deg); }
+    to { opacity: 1; -webkit-transform: rotateX(0); transform: rotateX(0); }
+}
+@keyframes navFloat {
+    from { opacity: 0; -webkit-transform: rotateX(90deg); transform: rotateX(90deg); }
+    to { opacity: 1; -webkit-transform: rotateX(0); transform: rotateX(0); }
+}
+
+.nav a{
+    color:#fff;
+    margin:0 16px;
+    text-decoration:none;
+    font-size:16px;
+    /* 过渡效果前缀兼容 */
+    -webkit-transition:all 0.3s ease;
+    transition:all 0.3s ease;
+    position: relative;
+    padding: 4px 0;
+    /* 兼容IE点击区域 */
+    display: inline-block;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+}
+
+.nav a:hover{
+    color:#ffcc00;
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+}
+
+.nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* 背景增强：兼容多浏览器 */
+body {
+    /* 回退背景 */
+    background: #f8f9fa;
+    background: 
+        linear-gradient(45deg, rgba(0,102,204,0.08), rgba(255,204,0,0.05)),
+        url("banner.jpg") center no-repeat;
+    /* 兼容背景属性 */
+    -webkit-background-size: cover;
+    background-size: cover;
+    -webkit-background-attachment: fixed;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    /* IE最小高度兼容 */
+    min-height: 100%;
+}
+
+/* 主内容区增强 */
+.main{
+    padding:70px 30px;
+    text-align:center;
+    background: #f2f6fc; /* 回退背景 */
+    background: linear-gradient(to bottom, 
+        rgba(242,246,252,0.45), 
+        rgba(255,255,255,0.3));
+    min-height: calc(100vh - 80px);
+    /* 兼容IE的calc */
+    min-height: -webkit-calc(100vh - 80px);
+    min-height: -moz-calc(100vh - 80px);
+    position: relative;
+    /* IE z-index兼容 */
+    z-index: 1;
+}
+
+/* 标题装饰 */
+.main h2{
+    font-size:38px;
+    color:#0052a3;
+    margin-bottom:20px;
+    font-weight:bold;
+    -webkit-animation: titleFlip 1s ease-in-out forwards;
+    animation: titleFlip 1s ease-in-out forwards;
+    opacity: 0;
+    -webkit-transform: rotateY(90deg);
+    transform: rotateY(90deg);
+    position: relative;
+    display: inline-block;
+    /* 兼容IE行内块 */
+    zoom: 1;
+    *display: inline;
+}
+
+.main h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: #ffcc00; /* 回退背景 */
+    background: linear-gradient(90deg, transparent, #ffcc00, transparent);
+    border-radius: 2px;
+}
+
+@-webkit-keyframes titleFlip {
+    to { opacity: 1; -webkit-transform: rotateY(0); transform: rotateY(0); }
+}
+@keyframes titleFlip {
+    to { opacity: 1; -webkit-transform: rotateY(0); transform: rotateY(0); }
+}
+
+/* 文本区块增强 */
+.main .desc-box {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #222;
+    /* 多层背景回退 */
+    background: rgba(255,255,255,0.85);
+    background: 
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230066cc' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    padding: 20px 25px 20px 60px;
+    border-radius: 12px;
+    -webkit-animation: textFade 1s ease-in-out 0.4s forwards;
+    animation: textFade 1s ease-in-out 0.4s forwards;
+    opacity: 0;
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+    border-left: 5px solid #0066cc;
+    box-shadow: 0 4px 12px rgba(0,102,204,0.1);
+    /* IE圆角兼容 */
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    /* IE阴影兼容 */
+    -ms-box-shadow: 0 4px 12px rgba(0,102,204,0.1);
+}
+
+/* 文本前添加图标（兼容IE的伪元素） */
+.main .desc-box::before {
+    content: "📚";
+    font-size: 24px;
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    /* IE垂直居中兼容 */
+    *top: 45%;
+}
+
+@-webkit-keyframes textFade {
+    to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes textFade {
+    to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+
+.main .desc-box:hover {
+    -webkit-transform: scale(1.02);
+    transform: scale(1.02);
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 8px 20px rgba(0,102,204,0.18);
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+/* 图片区域增强 */
+.img-section {
+    margin: 60px 0;
+}
+
+.img-section h3 {
+    font-size: 24px;
+    color: #004a99;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    zoom: 1;
+    *display: inline;
+}
+
+.img-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    width: 60%;
+    height: 3px;
+    background: #ffcc00;
+    border-radius: 3px;
+    left: 20%;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+}
+
+.imgbox{
+    display:-webkit-flex;
+    display:flex;
+    -webkit-justify-content:center;
+    justify-content:center;
+    gap:30px;
+    /* 兼容gap的老旧浏览器 */
+    margin: 0 -15px;
+    -webkit-flex-wrap:wrap;
+    flex-wrap:wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.img-item {
+    position: relative;
+    /* 兼容gap的替代方案 */
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.imgbox img{
+    width:340px;
+    height:240px;
+    border-radius:14px;
+    -webkit-border-radius:14px;
+    -moz-border-radius:14px;
+    object-fit: cover;
+    /* 兼容object-fit的回退 */
+    -o-object-fit: cover;
+    box-shadow:0 6px 15px rgba(0,102,204,0.15);
+    border: 4px solid #fff;
+    -webkit-transition:all 0.4s ease;
+    transition:all 0.4s ease;
+    opacity: 0;
+    -webkit-transform: translateX(30px) rotate(2deg);
+    transform: translateX(30px) rotate(2deg);
+    -webkit-animation: imgSlide 0.8s ease-in-out forwards;
+    animation: imgSlide 0.8s ease-in-out forwards;
+    /* IE图片渲染优化 */
+    -ms-interpolation-mode: bicubic;
+}
+
+/* 图片动画延迟兼容 */
+.imgbox img:nth-child(1) { 
+    -webkit-animation-delay: 0.6s;
+    animation-delay: 0.6s; 
+}
+.imgbox img:nth-child(2) { 
+    -webkit-animation-delay: 0.8s;
+    animation-delay: 0.8s; 
+}
+.imgbox img:nth-child(3) { 
+    -webkit-animation-delay: 1s;
+    animation-delay: 1s; 
+}
+
+@-webkit-keyframes imgSlide {
+    to { opacity: 1; -webkit-transform: translateX(0) rotate(0); transform: translateX(0) rotate(0); }
+}
+@keyframes imgSlide {
+    to { opacity: 1; -webkit-transform: translateX(0) rotate(0); transform: translateX(0) rotate(0); }
+}
+
+/* 图片悬停信息卡 */
+.img-info {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    background: #000; /* 回退背景 */
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
+    color: #fff;
+    padding: 15px;
+    border-radius: 0 0 10px 10px;
+    -webkit-border-radius: 0 0 10px 10px;
+    -moz-border-radius: 0 0 10px 10px;
+    opacity: 0;
+    -webkit-transform: translateY(20px);
+    transform: translateY(20px);
+    -webkit-transition: all 0.4s ease;
+    transition: all 0.4s ease;
+}
+
+.img-item:hover .img-info {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+}
+
+.imgbox img:hover{
+    -webkit-transform: translateY(-8px) scale(1.03) rotate(-1deg);
+    transform: translateY(-8px) scale(1.03) rotate(-1deg);
+    box-shadow:0 10px 25px rgba(0,102,204,0.2);
+    border-color: #ffcc00;
+}
+
+/* 数据卡片模块 */
+.data-cards {
+    display:-webkit-flex;
+    display:flex;
+    -webkit-justify-content:center;
+    justify-content:center;
+    gap:25px;
+    /* 兼容gap */
+    margin: 0 -12.5px;
+    -webkit-flex-wrap:wrap;
+    flex-wrap:wrap;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.data-card {
+    width: 220px;
+    /* 兼容gap */
+    padding: 0 12.5px;
+    margin-bottom: 20px;
+    background: #0066cc; /* 回退背景 */
+    background: linear-gradient(135deg, #0066cc, #004a99);
+    color: #fff;
+    padding: 25px 15px;
+    border-radius: 12px;
+    -webkit-border-radius:12px;
+    -moz-border-radius:12px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,102,204,0.2);
+    -webkit-animation: dataCardFade 1s ease-in-out 1.2s forwards;
+    animation: dataCardFade 1s ease-in-out 1.2s forwards;
+    opacity: 0;
+    -webkit-transform: scale(0.9);
+    transform: scale(0.9);
+}
+
+@-webkit-keyframes dataCardFade {
+    to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes dataCardFade {
+    to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+
+.data-card .num {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-bottom: 8px;
+    /* IE字体加粗兼容 */
+    font-weight: 700;
+}
+
+.data-card .text {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* 按钮动画增强 */
+.back-home, .back-top {
+    opacity: 0;
+    -webkit-animation: btnFade 1s ease-in-out 1.2s forwards;
+    animation: btnFade 1s ease-in-out 1.2s forwards;
+}
+
+.back-home { margin-top: 30px; }
+.back-top { margin-top: 20px; }
+
+@-webkit-keyframes btnFade {
+    to { opacity: 1; }
+}
+@keyframes btnFade {
+    to { opacity: 1; }
+}
+
+.back-home a, .back-top a {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 8px;
+    -webkit-border-radius:8px;
+    -moz-border-radius:8px;
+    text-decoration: none;
+    font-size: 16px;
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin: 0 10px;
+    /* IE点击区域 */
+    zoom: 1;
+    *display: inline;
+}
+
+.back-home a::before, .back-top a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: #ffcc00;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+}
+
+.back-home a:hover::before, .back-top a:hover::before {
+    left: 0;
+}
+
+.back-home a:hover {
+    background: #004a99;
+    -webkit-transform: scale(1.05) rotate(1deg);
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 5px 15px rgba(0,74,153,0.3);
+}
+
+.back-top a {
+    background: #004a99;
+}
+
+.back-top a:hover {
+    background: #003366;
+    -webkit-transform: scale(1.05) rotate(-1deg);
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow: 0 5px 15px rgba(0,51,102,0.3);
+}
+
+/* 响应式适配 - 增强版 */
+@media screen and (max-width: 768px) {
+    .imgbox {
+        margin: 0 -10px;
+    }
+    .img-item {
+        padding: 0 10px;
+        width: 100%;
+    }
+    .imgbox img {
+        width: 100%;
+        height: auto;
+        /* 兼容移动端图片 */
+        max-width: 100%;
+    }
+    .main {
+        padding: 40px 15px;
+    }
+    .main h2 {
+        font-size: 30px;
+    }
+    .main .desc-box {
+        padding: 15px 20px 15px 50px;
+        font-size: 16px;
+    }
+    .data-cards {
+        margin: 0 -10px;
+    }
+    .data-card {
+        width: 45%;
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+    .data-card .num {
+        font-size: 32px;
+    }
+    /* 移动端触摸优化 */
+    .nav a, .back-home a, .back-top a {
+        -webkit-tap-highlight-color: transparent;
+        tap-highlight-color: transparent;
+    }
+}
+
+/* IE11及以下特殊兼容 */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+    .main {
+        min-height: 100vh;
+        padding-bottom: 80px;
+    }
+    .imgbox {
+        display: block;
+        text-align: center;
+    }
+    .img-item {
+        display: inline-block;
+        width: 340px;
+        margin: 0 15px 30px;
+    }
+    .data-cards {
+        display: block;
+        text-align: center;
+    }
+    .data-card {
+        display: inline-block;
+        width: 220px;
+        margin: 0 12.5px 20px;
+    }
+    /* 移除IE不支持的旋转动画 */
+    .main h2 {
+        -webkit-animation: none;
+        animation: none;
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+    .main .desc-box {
+        -webkit-animation: none;
+        animation: none;
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+    .imgbox img {
+        -webkit-animation: none;
+        animation: none;
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+    .data-card {
+        -webkit-animation: none;
+        animation: none;
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+    .back-home, .back-top {
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- 添加锚点兼容IE -->
+<a name="top" id="top"></a>
+<div class="nav">
+<a href="index.html">首页</a>
+<a href="gaikuang.html">滨湖概况</a>
+<a href="shengtai.html">生态文旅</a>
+<a href="jianshe.html">城市建设</a>
+<a href="wenhua.html">人文科教</a>
+<a href="lianxi.html">联系我们</a>
+</div>
+
+<div class="main">
+<h2>人文科教 · 智汇滨湖</h2>
+<!-- 替换成更生动的描述文本 -->
+<div class="desc-box">
+    合肥滨湖新区集聚中国科学技术大学、合肥工业大学等顶尖高等院校，布局量子信息、人工智能、生物医药等前沿科研院所及科创平台，形成了从基础教育到高等教育、从科学研究到成果转化的完整科教体系。片区内安徽科技馆、渡江战役纪念馆等文化场馆林立，公共文化服务完善，人文气息浓厚，是合肥科创与文化融合发展的核心区域。
+</div>
+
+<!-- 新增数据卡片模块：直观展示核心优势 -->
+<div class="data-cards">
+    <div class="data-card">
+        <div class="num">8+</div>
+        <div class="text">高等院校及科研院所</div>
+    </div>
+    <div class="data-card">
+        <div class="num">20+</div>
+        <div class="text">省级以上科创平台</div>
+    </div>
+    <div class="data-card">
+        <div class="num">15+</div>
+        <div class="text">文化场馆/公共书房</div>
+    </div>
+    <div class="data-card">
+        <div class="num">98%</div>
+        <div class="text">优质基础教育覆盖率</div>
+    </div>
+</div>
+
+<!-- 图片区域：添加悬停信息 -->
+<div class="img-section">
+    <h3>滨湖科教文化地标</h3>
+    <div class="imgbox">
+        <div class="img-item">
+            <img src="images/edu1.jpg" alt="中国科学技术大学滨湖校区 - 量子信息研究中心">
+            <div class="img-info">中国科学技术大学滨湖校区 - 量子信息研究中心</div>
+        </div>
+        <div class="img-item">
+            <img src="images/book1.jpg" alt="滨湖城市书房 - 24小时公共文化空间">
+            <div class="img-info">滨湖城市书房 - 24小时公共文化空间</div>
+        </div>
+        <div class="img-item">
+            <img src="images/sport1.jpg" alt="滨湖青少年活动中心 - 素质教育实践基地">
+            <div class="img-info">滨湖青少年活动中心 - 素质教育实践基地</div>
+        </div>
+    </div>
+</div>
+
+<div class="back-home">
+    <a href="index.html">⬅ 返回首页</a>
+    <a href="lianxi.html">📞 咨询详情</a>
+</div>
+<div class="back-top">
+    <a href="#top">🔝 返回顶部</a>
+</div>
+
+</div>
+
+<!-- 兼容IE的SVG和动画修复 -->
+<!--[if lt IE 9]>
+<script src="https://cdn.bootcdn.net/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+</body>
+</html>
